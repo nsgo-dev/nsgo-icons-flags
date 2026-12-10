@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  把 <a href="https://github.com/lipis/flag-icons">flag-icons</a> 的 271 面国旗带到 <a href="https://github.com/nsgo-dev/nsgo">NSGo</a> 应用里，有 4:3 和 1:1 两种比例，在 NSGo 支持的每个平台上都由 SVG 原生绘制。
+  把 <a href="https://github.com/lipis/flag-icons">flag-icons</a> 的 278 面国旗带到 <a href="https://github.com/nsgo-dev/nsgo">NSGo</a> 应用里，有 4:3 和 1:1 两种比例，在 NSGo 支持的每个平台上都由 SVG 原生绘制。
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 go get github.com/nsgo-dev/nsgo-icons-flags@v0.1.0
 ```
 
-需要 Go 1.27.3 或更高版本，以及 NSGo v0.3.4 或更高版本。
+需要 Go 1.27.4 或更高版本，以及 NSGo v0.5.0 或更高版本。
 
 ## 用法
 

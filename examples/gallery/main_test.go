@@ -102,7 +102,7 @@ func TestSearch(t *testing.T) {
 }
 
 func TestAccessor(t *testing.T) {
-	for code, want := range map[string]string{"jp": "JP", "gb-sct": "GBSct", "asean": "ASEAN"} {
+	for code, want := range map[string]string{"jp": "JP", "gb-sct": "GBSct", "asean": "ASEAN", "pt-20": "PT20"} {
 		f, _ := catalog.Find(code)
 		if got := accessor(f, false); got != want {
 			t.Errorf("%s: %s, want %s", code, got, want)

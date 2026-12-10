@@ -72,7 +72,7 @@ func search(query string) []catalog.Flag {
 	return found
 }
 
-// accessor is the name of the function package flags draws f with, by the rule its generator names them: jp is JP and gb-sct is GBSct.
+// accessor is the name of the function package flags draws f with, by the rule its generator names them: jp is JP, gb-sct is GBSct and pt-20 is PT20.
 func accessor(f catalog.Flag, square bool) string {
 	parts := strings.Split(f.Code, "-")
 	parts[0] = strings.ToUpper(parts[0])
@@ -203,7 +203,7 @@ func panel(cx *core.Scope, s *state) core.Node {
 			{Value: false, Label: "4:3", TestID: "ratio-wide"},
 			{Value: true, Label: "1:1", TestID: "ratio-square"},
 		}}
-	return core.View{Style: core.Style{Width: core.Pt(panelWidth), Height: core.Pct(100), FlexShrink: 0, Borders: core.Edges{Left: 1}},
+	return core.View{Style: core.Style{Width: core.Pt(panelWidth), Height: core.Pct(100), FlexShrink: core.NoShrink, Borders: core.Edges{Left: 1}},
 		StyleFunc: func() core.Style { return core.Style{BorderColor: colors.Line(), Background: colors.Surface()} },
 		Children: []core.Node{ui.ScrollView{Style: ui.FillRest, TestID: "panel", Children: []core.Node{
 			core.View{Style: core.Style{Padding: core.All(16), Gap: 20}, Children: []core.Node{

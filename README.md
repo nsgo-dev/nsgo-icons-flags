@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  271 country flags from <a href="https://github.com/lipis/flag-icons">flag-icons</a> for <a href="https://github.com/nsgo-dev/nsgo">NSGo</a> apps, in 4:3 and 1:1, drawn natively from SVG on every platform NSGo runs on.
+  278 country flags from <a href="https://github.com/lipis/flag-icons">flag-icons</a> for <a href="https://github.com/nsgo-dev/nsgo">NSGo</a> apps, in 4:3 and 1:1, drawn natively from SVG on every platform NSGo runs on.
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 go get github.com/nsgo-dev/nsgo-icons-flags@v0.1.0
 ```
 
-Requires Go 1.27.3 or later and NSGo v0.3.4 or later.
+Requires Go 1.27.4 or later and NSGo v0.5.0 or later.
 
 ## Usage
 

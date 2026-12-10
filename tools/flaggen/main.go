@@ -141,8 +141,8 @@ func run(upstream, commit, out string, check bool) error {
 				return err
 			}
 			fmt.Fprintf(hash, "%s\x00%s\x00", rel, data)
-			doc, err := prepare(string(data))
-			if err != nil {
+			doc := string(data)
+			if err := checkDrawn(doc); err != nil {
 				return fmt.Errorf("%s: %w", rel, err)
 			}
 			parsed, err := core.ParseSVG([]byte(doc))
@@ -218,9 +218,9 @@ func run(upstream, commit, out string, check bool) error {
 	return nil
 }
 
-// identifier turns an upstream code into an exported Go name: the first part in capitals and the rest capitalized, so jp is JP and gb-sct is GBSct.
+// identifier turns an upstream code into an exported Go name: the first part in capitals and the rest capitalized, so jp is JP, gb-sct is GBSct and pt-20 is PT20.
 func identifier(code string) (string, error) {
-	if !regexp.MustCompile(`^[a-z]+(-[a-z]+)*$`).MatchString(code) {
+	if !regexp.MustCompile(`^[a-z]+(-[a-z0-9]+)*$`).MatchString(code) {
 		return "", fmt.Errorf("invalid flag code %q", code)
 	}
 	parts := strings.Split(code, "-")
