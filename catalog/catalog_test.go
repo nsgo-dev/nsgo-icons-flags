@@ -9,7 +9,7 @@ import (
 )
 
 func TestFind(t *testing.T) {
-	for code, want := range map[string]string{"jp": "Japan", "JP": "Japan", " gb-SCT ": "Scotland", "eu": "Europe"} {
+	for code, want := range map[string]string{"jp": "Japan", "JP": "Japan", " gb-SCT ": "Scotland", "eu": "European Union"} {
 		f, ok := Find(code)
 		if !ok || f.Name != want {
 			t.Errorf("Find(%q) = %q, %t; want %q", code, f.Name, ok, want)

@@ -52,7 +52,7 @@ func TestAllFlags(t *testing.T) {
 	}
 }
 
-// TestMarkedStars checks that the flags whose stars upstream draws with an SVG marker, which NSGo does not draw, still have all fifty.
+// TestMarkedStars checks that the flags whose stars upstream draws with an SVG marker have all fifty.
 func TestMarkedStars(t *testing.T) {
 	for name, get := range map[string]func() *core.SVG{"us": US, "us-square": USSquare, "um": UM, "um-square": UMSquare} {
 		var d core.Drawing

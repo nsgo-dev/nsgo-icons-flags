@@ -3,73 +3,35 @@ package main
 import (
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 	"testing"
 )
 
 func TestIdentifier(t *testing.T) {
-	for code, want := range map[string]string{"jp": "JP", "gb-sct": "GBSct", "eu": "EU", "asean": "ASEAN", "sh-ac": "SHAc"} {
+	for code, want := range map[string]string{"jp": "JP", "gb-sct": "GBSct", "eu": "EU", "asean": "ASEAN", "sh-ac": "SHAc", "pt-20": "PT20"} {
 		got, err := identifier(code)
 		if err != nil || got != want {
 			t.Errorf("%s: %q, %v; want %q", code, got, err, want)
 		}
 	}
-	for _, code := range []string{"", "-x", "a--b", "JP", "a_b", "../x", "1x"} {
+	for _, code := range []string{"", "-x", "a--b", "JP", "a_b", "../x", "1x", "20-pt"} {
 		if _, err := identifier(code); err == nil {
 			t.Errorf("accepted %q", code)
 		}
 	}
 }
 
-func TestPathVertices(t *testing.T) {
-	got, err := pathVertices("m0 0 16 11h61 61L47 37h61v2.5-1e1z")
-	if err != nil {
-		t.Fatal(err)
-	}
-	want := [][2]float64{{0, 0}, {16, 11}, {77, 11}, {138, 11}, {47, 37}, {108, 37}, {108, 39.5}, {108, 29.5}, {0, 0}}
-	if !slices.Equal(got, want) {
-		t.Fatalf("vertices %v, want %v", got, want)
-	}
-	for _, d := range []string{"", "M0 0C1 1 2 2 3 3", "M0 0a1 1 0 0 1 2 2", "5 5", "M0"} {
-		if _, err := pathVertices(d); err == nil {
-			t.Errorf("accepted %q", d)
-		}
-	}
-}
-
-func TestPrepare(t *testing.T) {
-	plain := `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"><path fill="red" d="M0 0h640v480H0z" style="marker:none"/></svg>`
-	if got, err := prepare(plain); err != nil || got != plain {
-		t.Fatalf("an unmarked document changed: %q, %v", got, err)
-	}
-	marked := `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20">
-  <marker id="s" markerHeight="10" markerWidth="10"><circle cx="5" cy="5" r="4" fill="#fff"/></marker>
-  <path fill="none" marker-mid="url(#s)" d="m0 5 30 0h30.5 30"/>
-</svg>`
-	got, err := prepare(marked)
-	if err != nil {
-		t.Fatal(err)
-	}
-	star := `<circle cx="5" cy="5" r="4" fill="#fff"/>`
-	want := "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 20\">\n  \n  " +
-		`<g transform="translate(30 5)">` + star + `</g><g transform="translate(60.5 5)">` + star + "</g>\n</svg>"
-	if got != want {
-		t.Fatalf("expanded\n%s\nwant\n%s", got, want)
+func TestCheckDrawn(t *testing.T) {
+	marked := `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><marker id="s" markerHeight="10" markerWidth="10"><circle r="4"/></marker><path fill="none" marker-mid="url(#s)" d="m0 5 30 0h30"/></svg>`
+	if err := checkDrawn(marked); err != nil {
+		t.Errorf("a marked document: %v", err)
 	}
 	for name, doc := range map[string]string{
 		"unsupported element": `<svg viewBox="0 0 1 1"><text>x</text></svg>`,
 		"style element":       `<svg viewBox="0 0 1 1"><style>path{fill:red}</style></svg>`,
-		"marker-end":          strings.Replace(marked, "marker-mid", "marker-end", 1),
-		"oriented marker":     strings.Replace(marked, `markerWidth="10"`, `markerWidth="10" orient="auto"`, 1),
-		"painted root":        strings.Replace(marked, `viewBox="0 0 100 20"`, `viewBox="0 0 100 20" stroke-width="2"`, 1),
-		"curved path":         strings.Replace(marked, "h30.5 30", "c1 1 2 2 3 3", 1),
-		"stroked path":        strings.Replace(marked, `fill="none" marker-mid`, `fill="none" stroke="red" marker-mid`, 1),
-		"marker in style":     strings.Replace(plain, "marker:none", "marker-mid:url(#s)", 1),
-		"id in marker":        strings.Replace(marked, "<circle ", `<circle id="c" `, 1),
-		"missing marker":      strings.Replace(marked, "url(#s)", "url(#t)", 1),
+		"foreign element":     `<svg viewBox="0 0 1 1"><x:path/></svg>`,
 	} {
-		if _, err := prepare(doc); err == nil {
+		if err := checkDrawn(doc); err == nil {
 			t.Errorf("%s: accepted", name)
 		}
 	}
