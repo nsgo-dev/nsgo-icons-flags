@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Require NSGo v0.5.0 and Go 1.27.4.
+- Require NSGo v0.6.0 and Go 1.27.5.
 - Update the flags to flag-icons 7.8.0, with corrected colors, designs, names, capitals and continents.
 - Add the flags of the African Union, the Azores, Bonaire, the Kurdistan Region, Madeira, NATO and Sint Eustatius.
 
