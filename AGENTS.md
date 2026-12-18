@@ -14,5 +14,9 @@ Run the checks in [Verification](ARCHITECTURE.md#verification) from the reposito
 
 ## Documentation
 
-- Record completed user-visible outcomes as one-clause `Unreleased` bullets in [CHANGELOG.md](CHANGELOG.md).
-- Keep `README.md` and `README.zh-CN.md` equivalent; everything else, including code comments, is English.
+- Update a document only when a fact its reader needs changes, and repair documents you touch instead of only appending to them.
+- Write only what code and comments cannot show: purpose, boundaries and reasons, not names, fields, defaults or step-by-step behavior.
+- Record completed user-visible outcomes as one-sentence bullets (at most 120 characters, crediting each pull request's author, such as `(#12 by @alice)`) in a kebab-case fragment under [changelog.d/](changelog.d/README.md), never directly in [CHANGELOG.md](CHANGELOG.md).
+- At release time, rewrite `CHANGELOG.md` from the fragments as one flat release section.
+- Keep `README.md` and [docs/readme/README.zh-CN.md](docs/readme/README.zh-CN.md) equivalent; everything else, including code comments, is English.
+- Track planned work in GitHub Issues, not in roadmap files.
