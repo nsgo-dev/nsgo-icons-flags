@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>English</strong> |
-  <a href="README.zh-CN.md">简体中文</a> |
+  <a href="docs/readme/README.zh-CN.md">简体中文</a> |
   <a href="https://nsgo-dev.github.io/nsgo-icons-flags/">Website</a>
 </p>
 
@@ -20,7 +20,7 @@
 go get github.com/nsgo-dev/nsgo-icons-flags@v0.1.0
 ```
 
-Requires Go 1.27.4 or later and NSGo v0.5.0 or later.
+Requires Go 1.27.5 or later and NSGo v0.7.0 or later.
 
 ## Usage
 

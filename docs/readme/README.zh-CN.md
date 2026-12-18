@@ -1,7 +1,7 @@
 <h1 align="center">NSGo Flag Icons</h1>
 
 <p align="center">
-  <a href="README.md">English</a> |
+  <a href="../../README.md">English</a> |
   <strong>简体中文</strong> |
   <a href="https://nsgo-dev.github.io/nsgo-icons-flags/zh/">网站</a>
 </p>
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="website/assets/gallery.png" alt="NSGo Flag Icons gallery">
+  <img src="../../website/assets/gallery.png" alt="NSGo Flag Icons 国旗库">
 </p>
 
 ## 安装
@@ -20,7 +20,7 @@
 go get github.com/nsgo-dev/nsgo-icons-flags@v0.1.0
 ```
 
-需要 Go 1.27.4 或更高版本，以及 NSGo v0.5.0 或更高版本。
+需要 Go 1.27.5 或更高版本，以及 NSGo v0.7.0 或更高版本。
 
 ## 用法
 
@@ -68,10 +68,10 @@ go tool nsgo test -target macos examples/gallery
 go run ./tools/flaggen -upstream /path/to/flag-icons -commit <40 位提交哈希>
 ```
 
-生成方式见 [ARCHITECTURE.md](ARCHITECTURE.md)，变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+生成方式见 [ARCHITECTURE.md](../../ARCHITECTURE.md)，变更记录见 [CHANGELOG.md](../../CHANGELOG.md)。
 
 ## 许可证
 
-代码采用 [MIT 许可证](LICENSE)。
+代码采用 [MIT 许可证](../../LICENSE)。
 
-国旗来自 [flag-icons](https://github.com/lipis/flag-icons)，Copyright (c) 2013 Panayiotis Lipiridis，采用 [LICENSE-FLAGS](LICENSE-FLAGS) 中的 MIT 许可证。
+国旗来自 [flag-icons](https://github.com/lipis/flag-icons)，Copyright (c) 2013 Panayiotis Lipiridis，采用 [LICENSE-FLAGS](../../LICENSE-FLAGS) 中的 MIT 许可证。
