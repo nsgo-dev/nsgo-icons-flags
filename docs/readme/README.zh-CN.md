@@ -20,7 +20,7 @@
 go get github.com/nsgo-dev/nsgo-icons-flags@v0.1.0
 ```
 
-需要 Go 1.27.5 或更高版本，以及 NSGo v0.6.0 或更高版本。
+需要 Go 1.27.5 或更高版本，以及 NSGo v0.7.0 或更高版本。
 
 ## 用法
 

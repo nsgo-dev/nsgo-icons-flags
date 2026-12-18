@@ -20,7 +20,7 @@
 go get github.com/nsgo-dev/nsgo-icons-flags@v0.1.0
 ```
 
-Requires Go 1.27.5 or later and NSGo v0.6.0 or later.
+Requires Go 1.27.5 or later and NSGo v0.7.0 or later.
 
 ## Usage
 

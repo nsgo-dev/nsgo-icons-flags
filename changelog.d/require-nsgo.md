@@ -1,3 +1,3 @@
 ### Changed
 
-- Require NSGo v0.6.0.
+- Require NSGo v0.7.0.
