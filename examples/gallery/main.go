@@ -97,6 +97,9 @@ func usage(f catalog.Flag, square bool) string {
 	return strings.TrimSuffix(strings.TrimPrefix(string(out), "package p\n\nvar _ = "), "\n")
 }
 
+// shown is code as the panel shows it: four spaces for a tab, since a tab's eight would wrap the lines.
+func shown(code string) string { return strings.ReplaceAll(code, "\t", "    ") }
+
 // flagView is f's flag at a height, with a hairline so white edges show on a white background.
 func flagView(cx *core.Scope, f catalog.Flag, square bool, height core.Points, testID string) core.Node {
 	colors := ui.ColorsOf(cx)
@@ -218,7 +221,7 @@ func panel(cx *core.Scope, s *state) core.Node {
 						}},
 					core.View{Style: core.Style{Padding: core.All(12), CornerRadius: ui.RadiusControl}, Selectable: true,
 						StyleFunc: func() core.Style { return core.Style{Background: colors.Inset()} },
-						Children:  []core.Node{core.Text{ContentFunc: code, Style: ui.TypeCode, TestID: "usage"}}},
+						Children:  []core.Node{core.Text{ContentFunc: func() string { return shown(code()) }, Style: ui.TypeCode, TestID: "usage"}}},
 				}},
 			}},
 		}}}}
