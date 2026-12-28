@@ -2,6 +2,7 @@ package main
 
 import (
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -56,14 +57,17 @@ func TestSearchAndCopy(t *testing.T) {
 		t.Fatalf("facts are %q", got)
 	}
 	want := "core.Icon{\n\tSVG:   flags.US(),\n\tStyle: core.Style{FontSize: 24},\n\tLabel: \"United States of America\",\n}"
-	if got := app.Find("usage").Text; got != want {
-		t.Fatalf("usage is\n%s\nwant\n%s", got, want)
+	if got := app.Find("usage").Text; got != shown(want) {
+		t.Fatalf("usage is\n%s\nwant\n%s", got, shown(want))
 	}
 	app.Press("copy")
 	app.Find("text:Copied")
+	if app.Clipboard != want {
+		t.Fatalf("copied\n%s\nwant\n%s", app.Clipboard, want)
+	}
 	app.Screenshot("gallery-search")
 	app.Press("ratio-square")
-	if got := app.Find("usage").Text; got != "core.Icon{\n\tSVG:   flags.USSquare(),\n\tStyle: core.Style{FontSize: 24},\n\tLabel: \"United States of America\",\n}" {
+	if got := app.Find("usage").Text; got != shown(strings.Replace(want, "US()", "USSquare()", 1)) {
 		t.Fatalf("square usage is\n%s", got)
 	}
 	app.Screenshot("gallery-square")
